@@ -31,3 +31,21 @@ StepLR was configured with step_size=20 and gamma=0.5, so the learning rate stay
 Training loss went down, but validation loss fluctuated. The best validation loss was at epoch 5, while accuracy peaked at epoch 10. The learning rate might be too high.
 
 Next run: try lr=0.001 with the same architecture and compare validation metrics. After that, add BatchNorm and Dropout.
+
+## 2. Lower learning rate
+
+Same MLP architecture as the baseline, without BatchNorm or Dropout.
+
+Changes:
+- Learning rate: 0.01 → 0.001
+- Scheduler step size: 20 → 4
+
+Results:
+- Final train loss: 0.00438
+- Best validation loss: 0.07945 (epoch 9)
+- Best validation accuracy: 97.90%
+- Test accuracy: 98.14%
+
+Training became more stable, and the number of test errors dropped from 315 to 186. Validation loss stopped improving consistently after epoch 5, while training loss continued to decrease.
+
+The next experiment will introduce BatchNorm and Dropout while keeping the current training configuration unchanged.

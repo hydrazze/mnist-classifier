@@ -6,7 +6,7 @@ from torch.utils.data import TensorDataset, DataLoader
 def train_model(model, X_train, y_train, X_val, y_val, epochs, batch_size, lr):
     history = []
     optimizer = optim.Adam(params=model.parameters(), lr=lr)
-    scheduler = optim.lr_scheduler.StepLR(optimizer, step_size=20, gamma=0.5)
+    scheduler = optim.lr_scheduler.StepLR(optimizer, step_size=4, gamma=0.5)
     criterion = nn.CrossEntropyLoss()
     train_ds = TensorDataset(X_train, y_train)
     train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True)
