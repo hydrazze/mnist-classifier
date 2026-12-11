@@ -49,3 +49,16 @@ Results:
 Training became more stable, and the number of test errors dropped from 315 to 186. Validation loss stopped improving consistently after epoch 5, while training loss continued to decrease.
 
 The next experiment will introduce BatchNorm and Dropout while keeping the current training configuration unchanged.
+
+## 3. BatchNorm and Dropout
+
+Added BatchNorm1d and Dropout (p=0.2) to both hidden layers. Training settings remain the same as in Experiment 2.
+
+Results:
+- Final train loss: 0.03233
+- Best validation loss: 0.05833
+- Best validation accuracy: 98.28%
+
+Training loss is higher than in the previous experiment, but validation loss and accuracy improved. The model also shows more stable validation performance.
+
+Next step: implement Early Stopping and save the best model weights.
