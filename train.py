@@ -2,8 +2,9 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import TensorDataset, DataLoader
+from pathlib import Path
 
-def train_model(model, X_train, y_train, X_val, y_val, epochs, batch_size, lr):
+def train_model(model, X_train, y_train, X_val, y_val, epochs, batch_size, lr, patience=5, min_delta=1e-4):
     history = []
     optimizer = optim.Adam(params=model.parameters(), lr=lr)
     scheduler = optim.lr_scheduler.StepLR(optimizer, step_size=4, gamma=0.5)
@@ -11,7 +12,8 @@ def train_model(model, X_train, y_train, X_val, y_val, epochs, batch_size, lr):
     train_ds = TensorDataset(X_train, y_train)
     train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True)
     
-    for epoch in range(epochs):
+    best_val_loss, best_state, best_epoch, counter = float('inf'), None, 0, 0
+    for epoch in range(1, epochs+1):
         loss_of_batches = []
         model.train()
         for (Xb, yb) in train_loader:
@@ -34,9 +36,20 @@ def train_model(model, X_train, y_train, X_val, y_val, epochs, batch_size, lr):
             "val_loss": val_loss.item(),
             "val_accuracy": val_accuracy.item()
         })
+        if val_loss.item() < best_val_loss - min_delta:
+            best_val_loss, best_epoch, counter = val_loss.item(), epoch, 0
+            best_state = {k: v.clone() for k, v in model.state_dict().items()}
+        else:
+            counter += 1
+            if counter >= patience:
+                print(f'Ранняя остановка на {epoch} эпохе, лучший лосс: {best_val_loss}')
+                break
         scheduler.step()
-    
-    return history
+    if best_state is not None:
+        model.load_state_dict(best_state)
+        Path("checkpoints").mkdir(exist_ok=True)
+        torch.save(model.state_dict(), "checkpoints/best_model.pt")
+    return history, best_epoch, best_val_loss
 
 def evaluate_model(model, X_test, y_test):
     model.eval()

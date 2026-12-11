@@ -62,3 +62,16 @@ Results:
 Training loss is higher than in the previous experiment, but validation loss and accuracy improved. The model also shows more stable validation performance.
 
 Next step: implement Early Stopping and save the best model weights.
+
+## 4. Early Stopping
+
+Extended training to 50 epochs and added Early Stopping with patience=5 and min_delta=0.0001. The best model state is restored after training and saved to a checkpoint.
+
+Results:
+- Training stopped at epoch 15
+- Best epoch: 10
+- Best validation loss: 0.05833
+- Validation accuracy at best epoch: 98.28%
+- Highest validation accuracy: 98.39% (epoch 15)
+
+Training loss continued to decrease, but validation loss did not improve after epoch 10. Early Stopping worked as expected and restored the model with the lowest validation loss.
